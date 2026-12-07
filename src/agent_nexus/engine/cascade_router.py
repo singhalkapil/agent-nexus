@@ -9,23 +9,25 @@ from __future__ import annotations
 
 import re
 from enum import StrEnum
-from typing import Any, Optional
-from pydantic import BaseModel, ConfigDict, Field
+
+from pydantic import BaseModel, ConfigDict
 
 
 class ModelTier(StrEnum):
     """Model execution tiers with varying latency and cost characteristics."""
 
-    SLM_TIER_1 = "SLM_TIER_1"          # Lightweight (e.g. Llama-3.2-3B, Haiku, Gemini-1.5-Flash)
-    FRONTIER_TIER_2 = "FRONTIER_TIER_2"  # Frontier Reasoning (e.g. Claude-3.5-Sonnet, Gemini-1.5-Pro)
+    SLM_TIER_1 = "SLM_TIER_1"  # Lightweight (e.g. Llama-3.2-3B, Haiku, Gemini-1.5-Flash)
+    FRONTIER_TIER_2 = (
+        "FRONTIER_TIER_2"  # Frontier Reasoning (e.g. Claude-3.5-Sonnet, Gemini-1.5-Pro)
+    )
 
 
 class QueryComplexity(StrEnum):
     """Estimated cognitive and multi-step reasoning complexity."""
 
-    LOW = "LOW"          # Simple lookup, formatting, single entity extraction
-    MEDIUM = "MEDIUM"    # Single-turn tool calling, summarization, moderate reasoning
-    HIGH = "HIGH"        # Multi-agent debate, code repair, constraint optimization
+    LOW = "LOW"  # Simple lookup, formatting, single entity extraction
+    MEDIUM = "MEDIUM"  # Single-turn tool calling, summarization, moderate reasoning
+    HIGH = "HIGH"  # Multi-agent debate, code repair, constraint optimization
 
 
 class RoutingDecision(BaseModel):
@@ -118,7 +120,9 @@ class ModelCascadeRouter:
             )
 
         # Route to Tier 1 SLM
-        cost_diff = (cls.FRONTIER_INPUT_COST_1K - cls.SLM_INPUT_COST_1K) / cls.FRONTIER_INPUT_COST_1K
+        cost_diff = (
+            cls.FRONTIER_INPUT_COST_1K - cls.SLM_INPUT_COST_1K
+        ) / cls.FRONTIER_INPUT_COST_1K
         savings_pct = round(cost_diff * 100.0, 1)
 
         return RoutingDecision(
