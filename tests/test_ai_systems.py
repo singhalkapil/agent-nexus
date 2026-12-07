@@ -6,8 +6,6 @@
 
 from __future__ import annotations
 
-import pytest
-
 from agent_nexus.engine.cascade_router import (
     ModelCascadeRouter,
     ModelTier,
@@ -36,7 +34,9 @@ class TestModelCascadeRouter:
 
     def test_routes_complex_reasoning_to_frontier(self) -> None:
         """Complex prompt with consensus debate or code repair escalates to Frontier."""
-        prompt = "Run multi-agent debate and consensus verification to red-team this execution plan."
+        prompt = (
+            "Run multi-agent debate and consensus verification to red-team this execution plan."
+        )
         decision = ModelCascadeRouter.route(prompt)
 
         assert decision.tier == ModelTier.FRONTIER_TIER_2

@@ -1,5 +1,6 @@
 # ⚡ Agent Nexus
 
+[![CI](https://github.com/singhalkapil/agent-nexus/actions/workflows/ci.yml/badge.svg)](https://github.com/singhalkapil/agent-nexus/actions/workflows/ci.yml)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11+-blue.svg)](https://www.python.org/downloads/)
 [![FastAPI](https://img.shields.io/badge/FastAPI-0.111+-009688.svg)](https://fastapi.tiangolo.com)
 [![LangGraph](https://img.shields.io/badge/LangGraph-v0.2+-orange.svg)](https://github.com/langchain-ai/langgraph)
@@ -7,6 +8,22 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 **Agent Nexus** is an autonomous multi-agent gateway and real-time execution engine. It bridges LangGraph state machines to web clients through unified Server-Sent Events (SSE), handles multi-modal document ingestion (PDFs, RFC 822 emails, plain text), supports human-in-the-loop checkpoints, and includes a responsive, zero-build chat workbench.
+
+## ⚡ 60-Second Zero-Key Demo
+
+Run the full gateway, `ModelCascadeRouter`, and offline SSE execution stream with **zero API keys**:
+
+```bash
+make demo   # or: python demo_offline.py
+```
+
+```text
+[CascadeRouter | Simple] tier=SLM_TIER_1 model=llama-3.2-3b-instruct savings=95.0%
+[CascadeRouter | Complex] tier=FRONTIER_TIER_2 model=claude-3-5-sonnet-20241022 savings=0.0%
+[Gateway] Registered Agents (2):
+  - freight-reroute-agent: Freight Disruption Agent
+  - cve-triage-agent: CVE Impact Triage Agent
+```
 
 ---
 

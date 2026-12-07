@@ -10,7 +10,8 @@ Implements a compiled LangGraph state machine with distinct specialized agent pe
 from __future__ import annotations
 
 import operator
-from typing import Annotated, Any, Dict, List, Optional, TypedDict
+from typing import Annotated, Any, TypedDict
+
 from langgraph.graph import END, START, StateGraph
 from langgraph.graph.state import CompiledStateGraph
 from pydantic import BaseModel, Field
@@ -22,7 +23,9 @@ class AgentCritique(BaseModel):
     factual_accuracy_score: float = Field(..., ge=0.0, le=1.0)
     completeness_score: float = Field(..., ge=0.0, le=1.0)
     hallucination_detected: bool = Field(default=False)
-    critique_feedback: str = Field(..., description="Actionable points to fix in next draft iteration")
+    critique_feedback: str = Field(
+        ..., description="Actionable points to fix in next draft iteration"
+    )
     overall_confidence: float = Field(..., ge=0.0, le=1.0)
 
 
@@ -32,7 +35,7 @@ class ConsensusState(TypedDict, total=False):
     goal: str
     plan: list[str]
     current_draft: str
-    critique: Optional[AgentCritique]
+    critique: AgentCritique | None
     debate_round: int
     consensus_achieved: bool
     final_output: str
@@ -96,7 +99,10 @@ def critic_node(state: ConsensusState) -> dict[str, Any]:
             critique_feedback="Clarify latency budget and add explicit fallback error recovery.",
             overall_confidence=0.72,
         )
-        msg = f"CRITIC: Confidence {critique.overall_confidence:.2f} < 0.85. Triggering reflection loop."
+        msg = (
+            f"CRITIC: Confidence {critique.overall_confidence:.2f} < 0.85. "
+            "Triggering reflection loop."
+        )
     else:
         critique = AgentCritique(
             factual_accuracy_score=0.96,
@@ -105,7 +111,10 @@ def critic_node(state: ConsensusState) -> dict[str, Any]:
             critique_feedback="All constraints verified and policy invariants satisfied.",
             overall_confidence=0.95,
         )
-        msg = f"CRITIC: High confidence {critique.overall_confidence:.2f} >= 0.85. Consensus approved."
+        msg = (
+            f"CRITIC: High confidence {critique.overall_confidence:.2f} >= 0.85. "
+            "Consensus approved."
+        )
 
     return {
         "critique": critique,
